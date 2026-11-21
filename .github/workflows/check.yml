@@ -1,0 +1,9 @@
+name: check
+on: [push, pull_request]
+jobs:
+  switches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: switches.json is valid
+        run: python3 -I .github/check_switches.py switches.json
