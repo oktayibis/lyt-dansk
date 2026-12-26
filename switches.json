@@ -1,5 +1,6 @@
 {
   "minimumAppVersion": "1.0",
   "modules": { "m1": "on", "m2": "on", "m3": "off", "m4": "off", "m5": "off" },
-  "features": { "shadowing": true, "speaking": true, "soundCheck": true, "examPractice": true, "moduleTest": true, "reading": true }
+  "features": { "shadowing": true, "speaking": true, "soundCheck": true, "examPractice": true, "moduleTest": true, "reading": true },
+  "latest": { "testflight": {"version": "1.0", "build": 238, "notes": "New look on every screen, and Module 2 is open."} }
 }
