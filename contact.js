@@ -1,7 +1,8 @@
-// The contact form on the support page: sends the message to our server, which mails it to the developer.
+// The contact form on the support page: sends the message to General Contact, our own server, where the developer reads it.
 (function () {
-  var local = ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1;
-  var ENDPOINT = local ? 'http://localhost:8787/contact' : 'https://lyt-dansk-reports.qwert-ec9.workers.dev/contact';
+  var ENDPOINT = 'https://contact.okib.cloud/api/v1/projects/lyt-dansk/contact';
+  // Names the project and can only send; it is not a secret.
+  var PROJECT_KEY = 'pk_h0vXuzjbXN5at5r3rOk3_y1G';
 
   document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('contact-form');
@@ -41,11 +42,10 @@
       var stop = new AbortController();
       var timer = setTimeout(function () { stop.abort(); }, 15000);
       fetch(ENDPOINT, {
-        method: 'POST', headers: { 'content-type': 'application/json' }, signal: stop.signal,
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-project-key': PROJECT_KEY }, signal: stop.signal,
         body: JSON.stringify({
-          id: id, name: form.elements.name.value, email: form.email.value, topic: form.topic.value,
+          id: id, category: form.topic.value, name: form.elements.name.value, email: form.email.value.trim(),
           message: form.message.value, website: form.website.value,
-          language: document.documentElement.getAttribute('data-active-lang'),
         }),
       }).then(function (response) {
         if (!response.ok) throw new Error(String(response.status));

@@ -11,7 +11,7 @@ kept elsewhere.
 
 | Path | What |
 | --- | --- |
-| `*.html`, `styles.css`, `i18n.js`, `contact.js`, `icon.png` | The web pages in English, Danish and Turkish, served by GitHub Pages from `main`. Built from `src/` with `python3 src/build.py .`; edit `src/*.body.html` and `src/contact.html`, not the HTML. The contact form sends to the app's server, which mails the message and saves nothing. |
+| `*.html`, `styles.css`, `i18n.js`, `contact.js`, `icon.png` | The web pages in English, Danish and Turkish, served by GitHub Pages from `main`. Built from `src/` with `python3 src/build.py .`; edit `src/*.body.html` and `src/contact.html`, not the HTML. The contact form sends to the developer's own server (`contact.okib.cloud`), which keeps the message until it is dealt with. |
 | `switches.json` | What the app shows: module states (`off`, `preview`, `on`), feature switches and the minimum app version. Apps fetch it from `raw.githubusercontent.com` at launch and at most every 10 minutes. The `check` workflow validates it. |
 | `data/dictionary.json` | The app's Danish–English dictionary, from Wiktionary, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
 | `data/extra_words.json` | 47 everyday words Wiktionary lacks, CC BY-SA 4.0. |
